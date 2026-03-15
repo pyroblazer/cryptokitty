@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap');
+
+/* ── Variables ──────────────────────────────────────────── */
+:root {
+  --bg:         #0e0e1a;
+  --surface:    #181828;
+  --surface2:   #1e1e30;
+  --border:     rgba(255,255,255,0.08);
+  --accent:     #a78bfa;
+  --accent2:    #f472b6;
+  --accent3:    #34d399;
+  --text:       #e2e8f0;
+  --muted:      #94a3b8;
+  --radius:     14px;
+  --shadow:     0 4px 24px rgba(0,0,0,0.4);
+}
+
+/* ── Reset ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Nunito', sans-serif; min-height: 100vh; }
+
+/* ── App ──────────────────────────────────────────────── */
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ── Header ─────────────────────────────────────────────── */
+.header {
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: 1rem 2rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+}
+
+.logo { display: flex; align-items: center; gap: 0.5rem; }
+.logo-icon { font-size: 1.8rem; }
+.logo-text { font-family: 'Fredoka One', cursive; font-size: 1.4rem; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.logo-badge { background: var(--accent2); color: #fff; font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 99px; letter-spacing: 0.5px; margin-left: 4px; -webkit-text-fill-color: white; }
+
+.nav { display: flex; gap: 0.5rem; margin-left: auto; }
+.nav-btn {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--muted); padding: 0.45rem 1rem; border-radius: 8px;
+  cursor: pointer; font-family: 'Nunito', sans-serif; font-weight: 600;
+  transition: all 0.15s;
+}
+.nav-btn:hover { background: var(--surface2); color: var(--text); }
+.nav-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ── Wallet ─────────────────────────────────────────────── */
+.wallet-btn { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border: none; padding: 0.5rem 1.2rem; border-radius: 8px; font-family: 'Nunito', sans-serif; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.wallet-connected { display: flex; align-items: center; gap: 0.5rem; background: var(--surface2); border: 1px solid var(--border); padding: 0.45rem 0.9rem; border-radius: 8px; }
+.wallet-dot { width: 8px; height: 8px; background: var(--accent3); border-radius: 50%; }
+.wallet-address { font-size: 0.85rem; color: var(--muted); }
+
+/* ── Main ────────────────────────────────────────────────── */
+.main { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+/* ── Connect Prompt ─────────────────────────────────────── */
+.connect-prompt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; min-height: 60vh; text-align: center; }
+.connect-cat { font-size: 6rem; animation: bounce 2s ease-in-out infinite; }
+@keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.connect-prompt h2 { font-family: 'Fredoka One', cursive; font-size: 2rem; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.connect-prompt p { color: var(--muted); max-width: 380px; }
+
+/* ── Section Header ──────────────────────────────────────── */
+.section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.section-header h2 { font-family: 'Fredoka One', cursive; font-size: 1.5rem; }
+.count { background: var(--accent); color: #fff; font-size: 0.9rem; padding: 2px 10px; border-radius: 99px; vertical-align: middle; }
+
+/* ── Kitty Grid ─────────────────────────────────────────── */
+.kitty-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.25rem; }
+
+/* ── Kitty Card ─────────────────────────────────────────── */
+.kitty-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+.kitty-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.kitty-visual { position: relative; background: var(--surface2); aspect-ratio: 1; padding: 1rem; }
+.kitty-id { position: absolute; bottom: 6px; right: 8px; font-size: 0.7rem; color: var(--muted); }
+.kitty-info { padding: 0.75rem 1rem; }
+.kitty-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+.gen-badge { background: var(--accent); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+.cooldown-badge { background: #1e40af; color: #bfdbfe; font-size: 0.7rem; padding: 2px 8px; border-radius: 99px; }
+.traits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.4rem; }
+.parents { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.25rem; }
+.birth-time { font-size: 0.72rem; color: var(--muted); }
+
+/* ── Panel ───────────────────────────────────────────────── */
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; max-width: 600px; }
+.panel h2 { font-family: 'Fredoka One', cursive; font-size: 1.6rem; margin-bottom: 0.5rem; }
+.panel-desc { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.9rem; }
+
+/* ── Traits Editor ───────────────────────────────────────── */
+.traits-editor { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+.trait-row { display: grid; grid-template-columns: 110px 1fr 30px; align-items: center; gap: 0.75rem; }
+.trait-row label { font-size: 0.85rem; color: var(--muted); }
+.trait-row input[type=range] { accent-color: var(--accent); }
+.trait-val { font-size: 0.9rem; font-weight: 700; text-align: right; color: var(--accent); }
+
+/* ── Breed Selectors ─────────────────────────────────────── */
+.breed-selectors { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.breed-select-group { display: flex; flex-direction: column; gap: 0.5rem; flex: 1; min-width: 150px; }
+.breed-select-group label { font-size: 0.85rem; color: var(--muted); }
+.breed-select-group select { background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 0.5rem; border-radius: 8px; font-family: 'Nunito', sans-serif; }
+.breed-heart { font-size: 1.5rem; flex-shrink: 0; }
+.breed-preview { background: var(--surface2); border-radius: 8px; padding: 1rem; margin-bottom: 1.5rem; font-size: 0.9rem; }
+.fee-note { color: var(--muted); font-size: 0.8rem; margin-top: 0.4rem; }
+.cooldown-note { color: #60a5fa; font-size: 0.82rem; margin-top: 1rem; }
+
+/* ── Buttons ────────────────────────────────────────────── */
+.panel-actions { display: flex; gap: 0.75rem; }
+.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border: none; padding: 0.6rem 1.4rem; border-radius: 8px; font-family: 'Nunito', sans-serif; font-weight: 700; cursor: pointer; transition: opacity 0.15s; }
+.btn-primary:hover:not(:disabled) { opacity: 0.9; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); padding: 0.6rem 1.2rem; border-radius: 8px; font-family: 'Nunito', sans-serif; font-weight: 600; cursor: pointer; }
+.btn-secondary:hover { background: #2a2a40; }
+.btn-sm { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); padding: 0.35rem 0.8rem; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
+
+/* ── TX messages ─────────────────────────────────────────── */
+.tx-success { margin-top: 1rem; color: var(--accent3); font-size: 0.9rem; }
+.tx-success a { color: var(--accent3); }
+.tx-error { margin-top: 1rem; color: #f87171; font-size: 0.85rem; }
+
+/* ── Empty state ─────────────────────────────────────────── */
+.empty-state { color: var(--muted); text-align: center; padding: 3rem; border: 1px dashed var(--border); border-radius: var(--radius); }
